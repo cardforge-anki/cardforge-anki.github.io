@@ -213,6 +213,44 @@ section{padding:110px 0}
 .btn{white-space:nowrap}
 @media(max-width:600px){.switch{width:auto;left:8px;right:8px;bottom:8px;padding:8px 10px;font-size:11px}.switch .row{margin:3px 0 5px;gap:4px}.switch button{padding:4px 8px;font-size:11px}.switch>div:last-child{display:none}.preview{display:none}}
 .switch .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* karta demo */
+.demo{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:56px;align-items:center}
+.flip{perspective:1600px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip-in{display:grid;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#2c2c2e;color:#f2f2f2;border-radius:22px;padding:22px 22px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06) inset;font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column}
+.face.back{transform:rotateY(180deg)}
+.ftag{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9a9aa0;margin-bottom:12px;display:flex;justify-content:space-between}
+.fq{font-size:21px;line-height:1.35;text-align:center;margin-bottom:14px}
+.mg{color:#e05bc0;font-weight:700}.gr{color:#2fd39a;font-weight:700}.rd{color:#ff6b6b;font-weight:700}.or{color:#ff9a3c;font-weight:700}.bl{color:#4da3ff;font-weight:700}
+.fimg{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:656/800;max-height:360px;margin:0 auto;width:100%}
+.fimg img{width:100%;height:100%;object-fit:cover;display:block}
+.fimg .ring{position:absolute;left:30%;top:28%;width:41%;height:44%;border:3px dashed #ffe14d;border-radius:46% 54% 50% 50%;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.fhint{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:#1c1c1e;background:#ffe14d;border-radius:999px;padding:9px 16px;margin:16px auto 2px;display:inline-flex;gap:6px;align-self:center}
+.fa{text-align:center;padding:6px 0 4px}
+.fa .big{font-size:30px;line-height:1.15}
+.fa .sub{font-size:19px;margin-top:4px}
+.fl{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed #555;font-size:17px;line-height:1.55}
+.fl li{padding-left:22px;position:relative}.fl li:before{content:"▸";position:absolute;left:2px;color:#777}
+.fwhy{margin-top:14px;background:#38383b;border-radius:12px;padding:12px 14px;font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#ddd}
+.fwhy b{color:#fff}
+.mini{display:flex;gap:12px;align-items:center;margin-top:14px}
+.mini img{width:64px;height:78px;object-fit:cover;border-radius:10px}
+.abtn{display:flex;gap:6px;margin-top:16px;font-family:Inter,sans-serif}
+.abtn span{flex:1;text-align:center;font-size:12px;font-weight:700;padding:9px 0;border-radius:9px;background:#3a3a3d;color:#ddd}
+.abtn span:nth-child(1){color:#ff6b6b}.abtn span:nth-child(3){color:#2fd39a}.abtn span:nth-child(4){color:#4da3ff}
+.credit{font-size:11px;color:var(--muted);margin-top:10px;text-align:center}
+.dtx h2{font-size:clamp(32px,4.4vw,54px);margin-bottom:18px}
+.dtx ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+.dtx li{display:flex;gap:12px;font-weight:600}.dtx li i{font-style:normal;font-size:20px;width:28px;flex:none}
+.val{background:var(--ink);color:#fff;border-radius:20px;padding:22px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.val b{font-family:"Archivo Black",Inter,sans-serif;font-size:34px;color:#ffe14d;line-height:1}
+.val p{margin:0;font-size:14px;color:#ccc;flex:1;min-width:200px}
+.author{margin-top:16px;display:flex;gap:12px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--muted)}
+.author strong{color:var(--ink)}
+@media(max-width:860px){.demo{grid-template-columns:1fr;gap:34px}.fq{font-size:19px}}
 </style>
 </head>
 <body>
@@ -224,7 +262,7 @@ section{padding:110px 0}
 
 <nav><div class="wrap">
 <a class="logo" href="#">Card<b>Forge</b></a>
-<div class="links"><a href="#talie">Talie</a><a href="#pakiety">Pakiety</a><a href="#jak">Jak to działa</a><a href="jak-uzywac-anki.html">Jak używać Anki</a><a href="#faq">FAQ</a></div>
+<div class="links"><a href="#talie">Talie</a><a href="#pakiety">Pakiety</a><a href="#karta">Przykładowa karta</a><a href="#jak">Jak to działa</a><a href="jak-uzywac-anki.html">Jak używać Anki</a><a href="#faq">FAQ</a></div>
 <a class="btn dark sm" href="https://cardforge.gumroad.com/l/probka">Próbka za 0 zł</a>
 </div></nav>
 
@@ -251,6 +289,45 @@ section{padding:110px 0}
 <div><span class="ic">🎁</span>Darmowa próbka – sprawdź, zanim kupisz</div>
 <div><span class="ic">🔒</span>Płatność kartą / PayPal przez Gumroad</div>
 </div></div>
+
+<section id="karta"><div class="wrap demo">
+<div>
+<div class="flip" id="flip" role="button" tabindex="0" aria-label="Odwróć kartę">
+<div class="flip-in">
+<div class="face front">
+<div class="ftag"><span>🔬 Patomorfologia · chłoniaki</span></div>
+<div class="fq">Jak nazywa się obraz jąder<br>tej <span class="rd">olbrzymiej komórki</span> w <span class="mg">chłoniaku Hodgkina</span>?</div>
+<div class="fimg"><img src="karta_rs.jpg" alt="Komórka Reed-Sternberga w preparacie H&amp;E" loading="lazy"><div class="ring"></div></div>
+<span class="fhint">👆 Kliknij, żeby odkryć odpowiedź</span>
+</div>
+<div class="face back">
+<div class="ftag"><span>🔬 Patomorfologia · odpowiedź</span></div>
+<div class="fa"><div class="big mg">„Sowie oko”</div><div class="sub">komórka <span class="rd">Reed-Sternberga</span></div></div>
+<ul class="fl">
+<li><span class="gr">2 lustrzane jądra</span></li>
+<li><span class="gr">wielkie, kwasochłonne jąderka</span></li>
+<li>immunofenotyp: <span class="or">CD15+</span> <span class="or">CD30+</span></li>
+</ul>
+<div class="fwhy">🧠 <b>Dlaczego to ważne:</b><br>• to <b>cecha definiująca</b> chłoniaka Hodgkina<br>• komórek RS jest mało – w utkaniu <b>przeważa naciek zapalny</b></div>
+<div class="mini"><img src="karta_rs.jpg" alt=""><span style="font-family:Inter,sans-serif;font-size:13px;color:#aaa">2 jądra jak oczy sowy – każde z dużym, różowym jąderkiem</span></div>
+<div class="abtn"><span>Znowu</span><span>Trudne</span><span>Dobre</span><span>Łatwe</span></div>
+</div>
+</div>
+</div>
+<p class="credit">Prawdziwa karta z talii Patomorfologia · zdjęcie: Ed Uthman, MD, <a href="https://commons.wikimedia.org/wiki/File:Hodgkin_Disease,_Reed-Sternberg_Cell.jpg" rel="nofollow" style="color:inherit">CC BY-SA 2.0</a></p>
+</div>
+<div class="dtx">
+<h2>Tak wygląda<br>każda karta.</h2>
+<ul>
+<li><i>🎯</i>1 pytanie = 1 rzecz. Krótko, bez ściany tekstu.</li>
+<li><i>🎨</i>Kolory na tym, o co pytają na kolokwium.</li>
+<li><i>🧠</i>„Dlaczego” pod kartą – rozumiesz mechanizm, nie wkuwasz.</li>
+<li><i>🔬</i>Zdjęcia przy tym, co trzeba rozpoznać.</li>
+</ul>
+<div class="val"><b>~1,2 zł</b><p><strong style="color:#fff">za 100 fiszek</strong> w pakiecie Cały 3 rok. Raz płacisz – bez abonamentu, talia zostaje u Ciebie na zawsze.</p></div>
+<div class="author"><span style="font-size:22px">✍️</span><div><strong>Kto robi talie?</strong><br>Student 3 roku medycyny, który od 2 lat uczy się wyłącznie z Anki – i z tych samych kart uczy się sam.</div></div>
+</div>
+</div></section>
 
 <section><div class="wrap">
 <div class="sec-h"><h2>Wybierz<br>przedmiot.</h2><p>Każda talia jest podzielona na działy – włączasz tylko to, czego uczysz się teraz.</p></div>
@@ -355,5 +432,6 @@ var nav=document.querySelector("nav");addEventListener("scroll",function(){nav.c
 })();
 </script>
 
+<script>(function(){var f=document.getElementById("flip");if(!f)return;function t(){f.classList.toggle("on")}f.addEventListener("click",t);f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}})})();</script>
 </body>
 </html>
