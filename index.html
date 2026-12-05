@@ -43,6 +43,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p.lead{font-size:19px;color:var(--muted);max-width:520px;margin:22px 0 30px}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.pricebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pricebar a{font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.1);color:inherit;text-decoration:none}.pricebar a.hot{background:var(--accent);color:#fff;border-color:transparent}.pricebar i{font-style:normal;font-weight:800}
 .trustmini{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:13px;font-weight:600;color:var(--muted)}
 /* animated anki card */
 .stage{position:relative;height:460px}
@@ -223,7 +224,7 @@ section{padding:110px 0}
 
 <nav><div class="wrap">
 <a class="logo" href="#">Card<b>Forge</b></a>
-<div class="links"><a href="#talie">Talie</a><a href="#pakiety">Pakiety</a><a href="#jak">Jak to działa</a><a href="darmowe/">Darmowe talie</a><a href="jak-uzywac-anki.html">Jak używać Anki</a><a href="#faq">FAQ</a></div>
+<div class="links"><a href="#talie">Talie</a><a href="#pakiety">Pakiety</a><a href="#jak">Jak to działa</a><a href="jak-uzywac-anki.html">Jak używać Anki</a><a href="#faq">FAQ</a></div>
 <a class="btn dark sm" href="https://cardforge.gumroad.com/l/probka">Próbka za 0 zł</a>
 </div></nav>
 
@@ -233,6 +234,7 @@ section{padding:110px 0}
 <h1>Ucz się raz.<br><em>Pamiętaj</em><br>na egzaminie.</h1>
 <p class="lead">Gotowe talie z pato, mikro, farmy, fizjo, biochemii, immuno i na LEK. Krótkie pytania, kolory na tym, co ważne, i wyjaśnienie mechanizmu pod kartą.</p>
 <div class="ctas"><a class="btn acc" href="https://cardforge.gumroad.com/l/probka">Pobierz próbkę za 0 zł</a><a class="btn light" href="#talie">Zobacz talie</a></div>
+<div class="pricebar"><a href="#talie">Pato <b>117 zł</b></a><a href="#talie">Mikro <b>77 zł</b></a><a href="#talie">Farma <b>117 zł</b></a><a href="#pakiety" class="hot">Cały 3 rok <b>199 zł</b> <i>−36%</i></a></div>
 <div class="trustmini"><span>✓ 35 000+ fiszek</span><span>✓ 7 przedmiotów</span><span>✓ każda uczelnia medyczna</span></div>
 </div>
 <div class="stage">
@@ -337,12 +339,12 @@ section{padding:110px 0}
 
 <section class="newsbox"><div class="wrap"><div class="nb">
 <div class="nb-l"><span class="kicker" style="margin-bottom:14px">Za darmo</span><h2>Darmowa próbka<br>prosto na maila.</h2><p>Fiszki z każdego przedmiotu. Wpisujesz maila, a plik przychodzi w minutę – sprawdź styl kart w swoim Anki, zanim kupisz.</p></div>
-<div class="nb-f"><a class="btn acc" href="https://cardforge.gumroad.com/l/probka">Odbierz próbkę za 0 zł</a><span class="fine">Bez karty i bez zobowiązań. Wkrótce także newsletter z kodem −10%.</span></div>
+<div class="nb-f"><a class="btn acc" href="https://cardforge.gumroad.com/l/probka">Odbierz próbkę za 0 zł</a><span class="fine">Bez karty i bez zobowiązań.</span></div>
 </div></div></section>
-<footer><div class="wrap"><div><div class="logo">Card<b style="color:var(--accent)">Forge</b></div><p style="margin-top:8px">Fiszki Anki na medycynę</p></div><div style="display:flex;flex-direction:column;gap:6px"><a href="darmowe/">Darmowe talie</a><a href="jak-uzywac-anki.html">Jak używać Anki</a><a href="wum.html">Dla studentów WUM</a><span>Płatności obsługuje Gumroad · Karta · PayPal</span></div></div></footer>
+<footer><div class="wrap"><div><div class="logo">Card<b style="color:var(--accent)">Forge</b></div><p style="margin-top:8px">Fiszki Anki na medycynę</p></div><div style="display:flex;flex-direction:column;gap:6px"><a href="https://cardforge.gumroad.com/l/probka">Darmowa próbka</a><a href="jak-uzywac-anki.html">Jak używać Anki</a><a href="wum.html">Dla studentów WUM</a><span>Płatności obsługuje Gumroad · Karta · PayPal</span></div></div></footer>
 <script>
 (function(){
-var sel=".hero .kicker,.hero h1,.hero .lead,.hero .ctas,.hero .trustmini,.stage,.trust .wrap>div,.sec-h,.cat,.prod,.bund,.emo h2,.emo p,.step,.curve>*,.nb>*,.faq details";
+var sel=".hero .kicker,.hero h1,.hero .lead,.hero .ctas,.hero .pricebar,.hero .trustmini,.stage,.trust .wrap>div,.sec-h,.cat,.prod,.bund,.emo h2,.emo p,.step,.curve>*,.nb>*,.faq details";
 var els=[].slice.call(document.querySelectorAll(sel));
 els.forEach(function(el){el.classList.add("rv")});
 var groups=new Map();
