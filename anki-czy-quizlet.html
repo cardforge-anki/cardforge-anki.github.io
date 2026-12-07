@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anki czy Quizlet na medycynę? Uczciwe porównanie | CardForge</title>
+<meta name="description" content="Anki czy Quizlet na studiach medycznych? Uczciwe porównanie: algorytm powtórek, cena, wady Anki (próg wejścia, brzydki interfejs), kiedy Quizlet jest lepszym wyborem i jak przejść z jednego na drugie.">
+<link rel="canonical" href="https://cardforge-anki.github.io/anki-czy-quizlet.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy Anki jest darmowe?","acceptedAnswer":{"@type":"Answer","text":"Na komputerze (Windows, macOS, Linux) i na Androidzie (AnkiDroid) Anki jest darmowe i bez reklam. Konto AnkiWeb do synchronizacji też jest darmowe. Jedyny płatny element to AnkiMobile na iPhone'a i iPada, kupowane jednorazowo."},{"@type":"Question","name":"Co jest największą wadą Anki?","acceptedAnswer":{"@type":"Answer","text":"Próg wejścia i wygląd. Interfejs jest brzydki i przestarzały, okno opcji ma kilkadziesiąt pól, a sensowne ustawienie talii zajmuje za pierwszym razem kilkanaście minut i wymaga przeczytania poradnika. Quizlet działa od pierwszego kliknięcia."},{"@type":"Question","name":"Czy Quizlet wystarczy na medycynę?","acceptedAnswer":{"@type":"Answer","text":"Do krótkiej listy na zaliczenie w tym tygodniu - tak. Do materiału, który musisz pamiętać po pół roku na egzaminie, Quizlet jest wyraźnie słabszy, bo jego tryb powtórek rozłożonych w czasie jest płatny i znacznie prostszy od algorytmu Anki."},{"@type":"Question","name":"Czy mogę przenieść zestawy z Quizleta do Anki?","acceptedAnswer":{"@type":"Answer","text":"Tak, choć nie jednym kliknięciem. Zestaw z Quizleta eksportujesz jako tekst z separatorem, a potem importujesz ten plik w Anki przez Plik - Importuj. Formatowanie i obrazki zwykle trzeba poprawić ręcznie."},{"@type":"Question","name":"Co z resztą aplikacji do fiszek?","acceptedAnswer":{"@type":"Answer","text":"Większość działa jak Quizlet: są wygodne i ładne, ale ich algorytmy powtórek są prostsze, a sensowne funkcje bywają w płatnej wersji. Jeśli uczysz się na kilka lat do przodu, Anki pozostaje najmocniejszym narzędziem - za cenę wygody."}]}</script>
+<style>
+:root{--bg:#000;--fg:#f5f5f7;--muted:#86868b;--card:#1d1d1f;--line:#2c2c2e;
+--anki:#46a0ff;--quiz:#3cd296;--warn:#ffaa3c;--bad:#ff466f;--blue:#2997ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.logo{font-weight:700;letter-spacing:-.02em;font-size:18px}
+.logo span{color:var(--muted);font-weight:500}
+.links{display:flex;gap:24px;font-size:13px;color:#d2d2d7}
+.links a:hover{color:#fff}
+.pill{background:var(--blue);color:#fff;border-radius:980px;padding:7px 15px;font-size:13px;font-weight:600;white-space:nowrap}
+@media(max-width:860px){.links{display:none}}
+section{padding:96px 0;position:relative}
+.center{text-align:center}
+h1{font-size:clamp(34px,6.4vw,70px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
+h1 .grad{background:linear-gradient(90deg,#46a0ff,#3cd296);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,4.6vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:700}
+h3{font-size:21px;letter-spacing:-.01em;font-weight:700}
+.lead{font-size:clamp(17px,2.2vw,22px);line-height:1.42;color:var(--muted);margin:22px auto 0;max-width:700px;font-weight:500}
+.sub{color:var(--muted);font-size:clamp(16px,2vw,20px);line-height:1.5;margin-top:18px;max-width:720px;font-weight:500}
+.center .sub{margin-left:auto;margin-right:auto}
+.eyebrow{font-size:15px;font-weight:600;color:var(--anki);margin-bottom:14px}
+.hero{padding:96px 0 50px;text-align:center;position:relative;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(110px);opacity:.4;pointer-events:none}
+.btn{display:inline-block;border-radius:980px;padding:14px 26px;font-size:17px;font-weight:600;transition:transform .2s ease}
+.btn:hover{transform:scale(1.03)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{color:var(--blue);border:1px solid var(--blue)}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* verdict */
+.verdict{max-width:860px;margin:44px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+@media(max-width:700px){.verdict{grid-template-columns:1fr}}
+.v{background:var(--card);border-radius:26px;padding:28px 26px;border-top:3px solid}
+.v.a{border-color:var(--anki)}.v.q{border-color:var(--quiz)}
+.v h3{font-size:24px}
+.v .tag{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.v.a .tag{color:var(--anki)}.v.q .tag{color:var(--quiz)}
+.v p{color:var(--muted);font-size:17px;line-height:1.55;margin-top:10px}
+.v p b{color:var(--fg)}
+/* tabela */
+.tbl{max-width:960px;margin:48px auto 0;background:var(--card);border-radius:28px;overflow:hidden}
+.tr{display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr;gap:14px;padding:20px 24px;border-bottom:1px solid var(--line);align-items:start}
+.tr:last-child{border-bottom:0}
+.tr.head{background:#111113;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 24px}
+.tr.head .ca{color:var(--anki)}.tr.head .cq{color:var(--quiz)}
+.tr .lab{font-weight:600;font-size:16px}
+.tr .cell{color:var(--muted);font-size:15px;line-height:1.5}
+.tr .cell b{color:var(--fg);font-weight:600}
+.win{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:980px;padding:2px 9px;margin-bottom:6px}
+.win.a{background:rgba(70,160,255,.16);color:var(--anki)}
+.win.q{background:rgba(60,210,150,.16);color:var(--quiz)}
+.win.t{background:rgba(255,255,255,.1);color:#d2d2d7}
+@media(max-width:760px){.tr{grid-template-columns:1fr;gap:8px}.tr.head{display:none}
+.tr .cell:before{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6e6e73;margin-bottom:3px}
+.tr .cell.a:before{content:"Anki"}.tr .cell.q:before{content:"Quizlet"}}
+/* wady */
+.bad{max-width:860px;margin:44px auto 0;text-align:left}
+.bd{border:1px solid var(--line);border-radius:24px;padding:26px 28px;margin-bottom:16px}
+.bd h3{color:var(--bad)}
+.bd p{color:var(--muted);font-size:17px;line-height:1.6;margin-top:10px}
+.bd p b{color:var(--fg)}
+.prose{max-width:760px;margin:44px auto 0;text-align:left}
+.prose p{color:#c9c9ce;font-size:17px;line-height:1.65;margin-bottom:16px}
+.prose p b{color:var(--fg)}
+.prose h3{margin:32px 0 10px}
+.prose ol,.prose ul{color:#c9c9ce;font-size:17px;line-height:1.6;margin:0 0 16px;padding-left:22px;display:grid;gap:8px}
+.prose a{color:var(--blue)}
+.prose code{background:#151517;border:1px solid var(--line);border-radius:7px;padding:2px 7px;font-size:15px;color:#e6e6ea;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font-size:20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--muted);font-weight:400;font-size:26px;line-height:1;transition:transform .3s;flex:none}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--muted);font-size:17px;line-height:1.6;margin-top:12px}
+details p a{color:var(--blue)}
+.faq{max-width:820px;margin:42px auto 0;text-align:left}
+.more{max-width:840px;margin:50px auto 0;text-align:left;border:1px solid var(--line);border-radius:26px;padding:26px 30px}
+.more h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.more ul{list-style:none;display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.more a{color:#fff;font-weight:600;border-bottom:1px solid var(--line)}
+.final{padding:120px 0;text-align:center;overflow:hidden}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:13px;line-height:1.7}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#d2d2d7}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="./">CardForge <span>&middot; Anki</span></a>
+  <div class="links"><a href="#krotko">Krótka odpowiedź</a><a href="#tabela">Porównanie</a><a href="#wady">Wady Anki</a><a href="#kiedy">Kiedy Quizlet</a><a href="#przejscie">Przejście</a><a href="#faq">FAQ</a></div>
+  <a class="pill" href="https://cardforge.gumroad.com/l/probka">Darmowa próbka</a>
+</div></nav>
+
+<header class="hero">
+  <div class="glow" style="width:520px;height:400px;background:#46a0ff;left:12%;top:-130px"></div>
+  <div class="glow" style="width:480px;height:380px;background:#3cd296;right:10%;top:-110px;opacity:.3"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow">Porównanie</div>
+    <h1>Anki czy Quizlet<br><span class="grad">na medycynę?</span></h1>
+    <p class="lead">Piszę to jako ktoś, kto na co dzień uczy się z Anki &ndash; więc od razu zaznaczam,
+    w którą stronę jestem uprzedzony. Ale Anki ma realne wady, o których w internecie mówi się za mało,
+    i są sytuacje, w których Quizlet jest po prostu lepszym wyborem. Poniżej jedno i drugie.</p>
+  </div>
+</header>
+
+<section id="krotko">
+  <div class="wrap center">
+    <h2 class="reveal">Krótka odpowiedź.</h2>
+    <p class="sub reveal">Jeśli nie chcesz czytać całości &ndash; to jest całość w dwóch akapitach.</p>
+    <div class="verdict">
+      <div class="v a reveal"><div class="tag">Wybierz Anki</div><h3>Gdy materiał musi zostać w głowie na miesiące</h3>
+        <p>Przedmioty przedkliniczne, materiał na egzamin w czerwcu, LEK. Wszystko, czego uczysz się przez
+        semestr i więcej. Anki ma <b>lepszy algorytm powtórek</b>, jest darmowe na komputerze i Androidzie,
+        pozwala importować gotowe talie i nie zabiera Ci funkcji za płatną ścianę.</p></div>
+      <div class="v q reveal"><div class="tag">Wybierz Quizlet</div><h3>Gdy masz 60 pojęć na zaliczenie w piątek</h3>
+        <p>Słówka, krótka lista, jednorazowa kartkówka, praca w grupie nad wspólnym zestawem.
+        Quizlet jest <b>wygodniejszy, ładniejszy i działa od pierwszego kliknięcia</b> &ndash; bez czytania
+        poradników o ustawieniach. Do rzeczy, których nie musisz pamiętać za pół roku, to zaleta, nie wada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tabela" style="background:linear-gradient(#000,#0b0b0d 45%,#000)">
+  <div class="wrap">
+    <div class="center"><h2 class="reveal">Co różni je naprawdę.</h2>
+    <p class="sub reveal">Siedem rzeczy, które mają znaczenie w praktyce.
+    Resztą (ładne animacje, gry, rankingi) nie ma sensu się przejmować.</p></div>
+    <div class="tbl reveal">
+      <div class="tr head"><div>Kryterium</div><div class="ca">Anki</div><div class="cq">Quizlet</div></div>
+      <div class="tr">
+        <div class="lab">Algorytm powtórek</div>
+        <div class="cell a"><span class="win a">Anki</span><b>FSRS</b> &ndash; przewiduje moment zapomnienia osobno
+          dla każdej karty, na podstawie Twojej własnej historii odpowiedzi. Konfigurowalny, w pełni darmowy.</div>
+        <div class="cell q">Tryb powtórek rozłożonych w czasie istnieje, ale jest <b>prostszy</b>, mniej
+          konfigurowalny i w praktyce schowany w płatnej wersji.</div>
+      </div>
+      <div class="tr">
+        <div class="lab">Cena</div>
+        <div class="cell a"><span class="win a">Anki</span><b>Darmowe</b> na Windows, macOS, Linux i Androidzie
+          (AnkiDroid), bez reklam i bez limitów. Płatne tylko AnkiMobile na iOS &ndash; jednorazowo.</div>
+        <div class="cell q">Darmowa wersja z reklamami i z ograniczeniami; najbardziej przydatne funkcje
+          wymagają <b>abonamentu</b>. Koszt rośnie z każdym rokiem studiów.</div>
+      </div>
+      <div class="tr">
+        <div class="lab">Łatwość startu</div>
+        <div class="cell a">Trzeba zainstalować program, zrozumieć pojęcie talii i presetu,
+          ustawić limity. Realnie <b>kilkanaście minut i jeden poradnik</b>.</div>
+        <div class="cell q"><span class="win q">Quizlet</span>Wchodzisz na stronę, wpisujesz pojęcia,
+          uczysz się. <b>Zero konfiguracji</b> i zero decyzji do podjęcia.</div>
+      </div>
+      <div class="tr">
+        <div class="lab">Wygląd i wygoda</div>
+        <div class="cell a">Interfejs <b>brzydki i przestarzały</b>, okno opcji przypomina panel sterowania
+          z 2008 roku. Da się to zmienić dodatkami, co znowu wymaga czasu.</div>
+        <div class="cell q"><span class="win q">Quizlet</span><b>Nowoczesny, czytelny, przyjemny</b> na telefonie.
+          To nie jest błaha zaleta: z czegoś, co ładnie wygląda, chętniej się korzysta.</div>
+      </div>
+      <div class="tr">
+        <div class="lab">Gotowe materiały</div>
+        <div class="cell a"><span class="win a">Anki</span>Format <b>.apkg</b> to standard &ndash; importujesz całą talię
+          z obrazkami, kolorami i podziałem na działy, i dalej jest Twoja: edytujesz, co chcesz.</div>
+        <div class="cell q">Ogromna liczba zestawów od innych użytkowników, ale najczęściej
+          <b>płaskie listy pojęć</b>, bez struktury, obrazków i formatowania.</div>
+      </div>
+      <div class="tr">
+        <div class="lab">Twoje dane</div>
+        <div class="cell a"><span class="win a">Anki</span>Kolekcja leży <b>na Twoim dysku</b>. Synchronizacja
+          przez AnkiWeb jest opcjonalna. Jak projekt kiedyś zniknie, pliki zostają.</div>
+        <div class="cell q">Wszystko <b>na serwerze firmy</b>. Zmiana cennika, regulaminu albo funkcji
+          jest poza Twoją kontrolą.</div>
+      </div>
+      <div class="tr">
+        <div class="lab">Obrazki, schematy, zasłanianie</div>
+        <div class="cell a"><span class="win a">Anki</span><b>Image Occlusion</b> &ndash; zasłaniasz fragmenty obrazka
+          i odpytujesz się z preparatów, schematów, zapisów EKG. Na medycynie bardzo mocna funkcja.</div>
+        <div class="cell q">Obrazki tak, ale <b>bez zasłaniania</b> fragmentów. Trudniej odpytywać się
+          z grafiki niż z tekstu.</div>
+      </div>
+      <div class="tr">
+        <div class="lab">Praca w grupie</div>
+        <div class="cell a">Istnieje, ale jest niewygodna: trzeba wymieniać się plikami
+          albo konfigurować wspólny serwer.</div>
+        <div class="cell q"><span class="win q">Quizlet</span><b>Współdzielenie jednym linkiem</b>,
+          wspólna edycja zestawu, tryby dla grupy. Do pracy w kilka osób zdecydowanie wygodniejszy.</div>
+      </div>
+      <div class="tr">
+        <div class="lab">Statystyki i kontrola</div>
+        <div class="cell a"><span class="win a">Anki</span>Bardzo szczegółowe: prognoza obciążenia na kolejne
+          tygodnie, skuteczność, czas na kartę. Pozwala <b>zaplanować naukę przed sesją</b>.</div>
+        <div class="cell q">Podstawowe postępy i odznaki. Nie przewidzisz z nich,
+          ile powtórek czeka Cię w maju.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wady">
+  <div class="wrap">
+    <div class="center"><h2 class="reveal">Wady Anki,<br>o których mało kto pisze.</h2>
+    <p class="sub reveal">Jeśli ktoś opowiada Ci, że Anki nie ma wad, nie ufaj mu.</p></div>
+    <div class="bad">
+      <div class="bd reveal"><h3>1. Próg wejścia jest realny</h3>
+        <p>Pierwsze spotkanie z okienkiem opcji potrafi zniechęcić: kilkadziesiąt pól, nazwy w rodzaju
+        „kroki ponownej nauki” i „próg pijawki”, interwały liczone w dniach. <b>Zanim Anki zacznie pracować
+        dla Ciebie, musisz raz przeczytać poradnik</b> &ndash; inaczej dostaniesz albo 900 powtórek dziennie,
+        albo karty, które wrócą po egzaminie. Quizlet nie wymaga od Ciebie żadnej decyzji.</p></div>
+      <div class="bd reveal"><h3>2. Interfejs jest brzydki</h3>
+        <p>Nie ma co owijać w bawełnę: Anki wygląda jak program sprzed dwóch dekad, bo w dużej mierze nim jest.
+        Czcionki są przypadkowe, przeglądarka kart przypomina arkusz kalkulacyjny, a edytor nie podpowiada
+        właściwie niczego. <b>Dla części ludzi to wystarczający powód, żeby przestać</b>, i trudno się dziwić.</p></div>
+      <div class="bd reveal"><h3>3. Łatwo zrobić sobie krzywdę</h3>
+        <p>Jednym kliknięciem można zresetować postęp całej talii, przestawić preset dla dwudziestu talii naraz
+        albo ustawić limit powtórek, który po cichu chowa zaległości. <b>Anki nie ostrzega przed głupimi
+        decyzjami</b>, bo zakłada, że wiesz, co robisz. Quizlet nie ma na czym Cię skrzywdzić.</p></div>
+      <div class="bd reveal"><h3>4. Na iPhonie jest płatne</h3>
+        <p>Wersja na komputer i na Androida jest darmowa, ale AnkiMobile na iOS trzeba kupić.
+        To <b>jednorazowy koszt</b>, nie abonament, i wspiera rozwój projektu &ndash; ale jeśli masz iPhone'a,
+        „Anki jest darmowe” jest w Twoim przypadku nieprawdą. Obejście: ucz się na komputerze
+        i korzystaj z AnkiWeb w przeglądarce telefonu.</p></div>
+      <div class="bd reveal"><h3>5. Wymaga codzienności</h3>
+        <p>To wada każdego systemu powtórek rozłożonych w czasie, ale w Anki jest szczególnie odczuwalna:
+        <b>opuszczony tydzień oznacza górę zaległości</b>, która potrafi złamać motywację.
+        Quizlet możesz porzucić na miesiąc i wrócić bez konsekwencji, bo i tak nie planuje za Ciebie.</p></div>
+      <div class="bd reveal"><h3>6. Jakość gotowych talii bywa fatalna</h3>
+        <p>To nie wada samego programu, ale realny problem: duża część darmowych talii krążących
+        po internecie to zrzuty tekstu z podręcznika wklejone na karty. <b>Karta z dwunastoma punktami
+        w odpowiedzi jest nie do przeklikania</b> i zniechęca do całej metody. Zanim zainwestujesz w talię
+        tygodnie nauki, obejrzyj kilka losowych kart.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kiedy" style="background:linear-gradient(#000,#0b0b0d 50%,#000)">
+  <div class="wrap">
+    <div class="center"><h2 class="reveal">Kiedy Quizlet jest lepszy.</h2>
+    <p class="sub reveal">Serio, są takie sytuacje &ndash; i udawanie, że nie ma, jest bez sensu.</p></div>
+    <div class="prose reveal">
+      <ul>
+        <li><b>Krótka lista na konkretny termin.</b> Sześćdziesiąt pojęć na kartkówkę w piątek. Nie potrzebujesz
+        algorytmu, który rozplanuje powtórki na pół roku &ndash; potrzebujesz przeklikać listę trzy razy do czwartku.</li>
+        <li><b>Języki i słówka.</b> Quizlet powstał do tego i nadal robi to świetnie: wymowa, tryby pisania,
+        dopasowywanie par.</li>
+        <li><b>Wspólny zestaw dla grupy.</b> Pięć osób dzieli między siebie materiał i uzupełnia jeden zestaw.
+        W Anki to oznacza wymianę plików; w Quizlecie to jeden link.</li>
+        <li><b>Gdy już wiesz, że nie usiądziesz do tego codziennie.</b> Anki wynagradza regularność i karze za
+        przerwy. Jeśli uczciwie wiesz, że będziesz się uczyć zrywami, prostsze narzędzie zrobi Ci mniej krzywdy.</li>
+        <li><b>Gdy Anki Cię zniechęca.</b> Narzędzie, którego nie otwierasz, ma skuteczność zero.
+        Lepszy Quizlet używany codziennie niż Anki, które stoi zainstalowane i wyrzuca Ci wyrzuty sumienia.</li>
+      </ul>
+      <p>I odwrotnie: jeżeli uczysz się fizjologii, biochemii, patomorfologii albo przygotowujesz się do LEK,
+      czyli masz <b>tysiące faktów i horyzont liczony w miesiącach</b>, różnica w algorytmie przestaje być
+      detalem technicznym i zaczyna oznaczać godziny tygodniowo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="przejscie">
+  <div class="wrap">
+    <div class="center"><h2 class="reveal">Jak przejść<br>z Quizleta na Anki.</h2>
+    <p class="sub reveal">Bez przepisywania wszystkiego od zera.</p></div>
+    <div class="prose reveal">
+      <h3>Przenoszenie zestawów</h3>
+      <ol>
+        <li>W Quizlecie otwórz zestaw i wybierz eksport do tekstu. Ustaw separator między pojęciem
+        a definicją (np. tabulator) i separator między kartami (np. nowa linia).</li>
+        <li>Skopiuj wynik do pliku tekstowego.</li>
+        <li>W Anki: <code>Plik &rarr; Importuj</code>, wybierz plik, wskaż typ notatki
+        (np. <i>Basic</i>) i dopasuj kolumny do pól.</li>
+        <li>Sprawdź kilka kart po imporcie. Formatowanie i obrazki zwykle wymagają poprawek ręcznych.</li>
+      </ol>
+      <p>Przy okazji importu warto <b>przerobić karty, a nie tylko je przenieść</b>. Zestawy z Quizleta są często
+      zbudowane jako „pojęcie &rarr; cała definicja z podręcznika”. W Anki taka karta będzie Cię męczyć przez
+      cały semestr. Rozbij ją na trzy krótkie i podziękujesz sobie w maju.</p>
+      <h3>Pierwsze ustawienia</h3>
+      <p>Nie zostawiaj domyślnych wartości. Minimum, które warto zmienić od razu: limit nowych kart na przedmiot,
+      brak limitu powtórek, włączony FSRS i maksymalny interwał policzony od daty egzaminu.
+      Wszystkie konkretne liczby i powody są w poradniku
+      <a href="ustawienia-anki-fsrs.html">Najlepsze ustawienia Anki i FSRS dla studenta medycyny</a>,
+      a sam start od zera opisuję w <a href="jak-uzywac-anki.html">Jak używać Anki</a>.</p>
+      <h3>Nie przenoś wszystkiego naraz</h3>
+      <p>Najczęstszy błąd przy przesiadce to zaimportowanie trzydziestu zestawów w jeden wieczór.
+      Zacznij od jednego przedmiotu i jednego działu. Jeśli po dwóch tygodniach wciąż robisz powtórki
+      codziennie, przenieś resztę. Jeśli nie &ndash; przynajmniej nie zmarnowałeś całego wieczoru.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:linear-gradient(#000,#0b0b0d 50%,#000)">
+  <div class="wrap">
+    <h2 class="reveal center">Częste pytania.</h2>
+    <div class="faq">
+      <details><summary><span>Czy Anki jest darmowe?</span></summary>
+        <p>Na komputerze (Windows, macOS, Linux) i na Androidzie (AnkiDroid) tak &ndash; bez reklam i bez limitów.
+        Konto AnkiWeb do synchronizacji też jest darmowe. Jedyny płatny element to AnkiMobile na iPhone'a
+        i iPada, kupowane jednorazowo, a nie w abonamencie.</p></details>
+      <details><summary><span>Co jest największą wadą Anki?</span></summary>
+        <p>Próg wejścia i wygląd. Interfejs jest brzydki i przestarzały, okno opcji ma kilkadziesiąt pól,
+        a sensowne ustawienie talii zajmuje za pierwszym razem kilkanaście minut i wymaga przeczytania poradnika.
+        Quizlet działa od pierwszego kliknięcia &ndash; i to jego prawdziwa przewaga.</p></details>
+      <details><summary><span>Czy Quizlet wystarczy na medycynę?</span></summary>
+        <p>Do krótkiej listy na zaliczenie w tym tygodniu &ndash; tak. Do materiału, który musisz pamiętać po pół
+        roku na egzaminie, jest wyraźnie słabszy: jego tryb powtórek rozłożonych w czasie jest prostszy
+        i w praktyce płatny. Przy kilku tysiącach faktów ta różnica przestaje być teoretyczna.</p></details>
+      <details><summary><span>Czy mogę przenieść zestawy z Quizleta do Anki?</span></summary>
+        <p>Tak, choć nie jednym kliknięciem. Zestaw eksportujesz jako tekst z separatorem, a potem importujesz
+        plik w Anki przez <i>Plik &rarr; Importuj</i>. Formatowanie i obrazki zwykle trzeba poprawić ręcznie &ndash;
+        dokładne kroki są w sekcji o przesiadce wyżej.</p></details>
+      <details><summary><span>Co z resztą aplikacji do fiszek?</span></summary>
+        <p>Większość działa podobnie do Quizleta: są wygodne i ładne, ale ich algorytmy powtórek są prostsze,
+        a najbardziej przydatne funkcje bywają w płatnej wersji. Jeśli uczysz się na kilka lat do przodu,
+        Anki pozostaje najmocniejszym narzędziem &ndash; za cenę wygody i wyglądu.</p></details>
+      <details><summary><span>Czy mogę używać obu?</span></summary>
+        <p>Jak najbardziej i wiele osób tak robi: Anki na duże przedmioty i materiał „na stałe”,
+        Quizlet na szybkie listy i wspólne zestawy z grupą. To nie jest wybór religijny.</p></details>
+    </div>
+    <div class="more reveal"><h3>Dalej</h3><ul>
+      <li><a href="ustawienia-anki-fsrs.html">Najlepsze ustawienia Anki i FSRS</a></li>
+      <li><a href="jak-uzywac-anki.html">Jak używać Anki &ndash; start od zera</a></li>
+      <li><a href="./">Wszystkie talie CardForge</a></li>
+      <li><a href="https://cardforge.gumroad.com/l/probka">Darmowa próbka fiszek</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="glow" style="width:640px;height:360px;background:#2997ff;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.28"></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="reveal">Zdecydowałeś się na Anki?</h2>
+    <p class="sub reveal">Największym kosztem Anki nie jest nauka programu, tylko napisanie kart.
+    CardForge ma gotowe talie na przedmioty przedkliniczne i na LEK &ndash; krótkie karty, kolory
+    i wyjaśnienia mechanizmów. Próbka jest darmowa, więc zobaczysz styl kart przed zakupem.</p>
+    <div class="reveal" style="margin-top:32px">
+      <a class="btn primary" href="https://cardforge.gumroad.com/l/probka">Pobierz próbkę za 0 zł</a>
+      <a class="btn ghost" href="./" style="margin-left:10px">Zobacz talie</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div>CardForge &middot; fiszki Anki na medycynę &middot; <a href="./">strona główna</a> &middot; <a href="ustawienia-anki-fsrs.html">Ustawienia Anki i FSRS</a></div>
+  <div><a href="https://cardforge.gumroad.com/l/probka">Darmowa próbka</a></div>
+</div></footer>
+
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+</script>
+</body>
+</html>

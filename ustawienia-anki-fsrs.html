@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najlepsze ustawienia Anki i FSRS dla studenta medycyny | CardForge</title>
+<meta name="description" content="Konkretny poradnik: jakie ustawienia Anki i FSRS mają sens na medycynie. Limity nowych kart, docelowa pamięć, maksymalny interwał, kolejność nauki, co robić z zaległościami i jak nie utonąć przed sesją.">
+<link rel="canonical" href="https://cardforge-anki.github.io/ustawienia-anki-fsrs.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy FSRS jest lepszy od starego algorytmu Anki?","acceptedAnswer":{"@type":"Answer","text":"W praktyce tak: FSRS dopasowuje odstępy do Twojej własnej historii odpowiedzi, a nie do stałych mnożników. Przy tej samej skuteczności zapamiętywania zwykle wychodzi mniej powtórek dziennie. Od Anki 24.11 FSRS jest domyślnym algorytmem."},{"@type":"Question","name":"Jaka docelowa pamięć (desired retention) jest najlepsza?","acceptedAnswer":{"@type":"Answer","text":"0,90 to rozsądny domyślny wybór. Podnoszenie do 0,95 bardzo mocno zwiększa liczbę powtórek za niewielki zysk w pamięci, a zjeżdżanie do 0,85 oszczędza czas, ale częściej będziesz klikać Again. Zmieniaj to najwyżej o 0,02 i nie w tygodniu przed kolokwium."},{"@type":"Question","name":"Ile nowych kart dziennie na jeden przedmiot?","acceptedAnswer":{"@type":"Answer","text":"Na medycynie sprawdza się 20-40 nowych kart dziennie na przedmiot. Każda nowa karta dziennie generuje z czasem około 10 powtórek dziennie, więc 30 nowych kart to po kilku tygodniach około 300 powtórek dziennie na ten przedmiot."},{"@type":"Question","name":"Mam 1500 zaległych powtórek. Co zrobić?","acceptedAnswer":{"@type":"Answer","text":"Ustaw 0 nowych kart, dopóki nie wyjdziesz na zero. Nie resetuj talii i nie kasuj postępu, bo stracisz całą historię, na której FSRS się uczy. Zaległości rozłóż na 2-4 dni i rób je w kolejności losowej. Jeśli zaległość jest ogromna, użyj Set due date na części kart, żeby rozłożyć je w czasie."},{"@type":"Question","name":"Jaki maksymalny interwał ustawić przed sesją?","acceptedAnswer":{"@type":"Answer","text":"Taki, żeby każda karta wróciła przynajmniej raz przed egzaminem. Jeśli do egzaminu zostało 120 dni, maksymalny interwał 60 dni gwarantuje, że zobaczysz każdą kartę jeszcze dwa razy. Dla przedmiotu z egzaminem w tym roku akademickim 180 dni jest sensownym punktem wyjścia."}]}</script>
+<style>
+:root{--bg:#000;--fg:#f5f5f7;--muted:#86868b;--card:#1d1d1f;--line:#2c2c2e;
+--pato:#ff466f;--mikro:#a06eff;--fizjo:#46a0ff;--bioch:#3cd296;--lek:#ffaa3c;--blue:#2997ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.logo{font-weight:700;letter-spacing:-.02em;font-size:18px}
+.logo span{color:var(--muted);font-weight:500}
+.links{display:flex;gap:24px;font-size:13px;color:#d2d2d7}
+.links a:hover{color:#fff}
+.pill{background:var(--blue);color:#fff;border-radius:980px;padding:7px 15px;font-size:13px;font-weight:600;white-space:nowrap}
+@media(max-width:860px){.links{display:none}}
+section{padding:96px 0;position:relative}
+.center{text-align:center}
+h1{font-size:clamp(34px,6.4vw,70px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
+h1 .grad{background:linear-gradient(90deg,#3cd296,#46a0ff 50%,#a06eff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,4.6vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:700}
+h3{font-size:21px;letter-spacing:-.01em;font-weight:700}
+.lead{font-size:clamp(17px,2.2vw,22px);line-height:1.42;color:var(--muted);margin:22px auto 0;max-width:680px;font-weight:500}
+.sub{color:var(--muted);font-size:clamp(16px,2vw,20px);line-height:1.5;margin-top:18px;max-width:720px;font-weight:500}
+.center .sub{margin-left:auto;margin-right:auto}
+.eyebrow{font-size:15px;font-weight:600;color:var(--bioch);margin-bottom:14px}
+.hero{padding:96px 0 50px;text-align:center;position:relative;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(110px);opacity:.42;pointer-events:none}
+.btn{display:inline-block;border-radius:980px;padding:14px 26px;font-size:17px;font-weight:600;transition:transform .2s ease}
+.btn:hover{transform:scale(1.03)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{color:var(--blue);border:1px solid var(--blue)}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.facts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.fact{background:var(--card);border-radius:980px;padding:10px 18px;font-size:15px;font-weight:600}
+.fact b{color:var(--bioch)}
+/* prose */
+.prose{max-width:760px;margin:44px auto 0}
+.prose p{color:#c9c9ce;font-size:17px;line-height:1.65;margin-bottom:16px}
+.prose p b{color:var(--fg)}
+.prose h3{margin:34px 0 10px}
+.prose ul,.prose ol{color:#c9c9ce;font-size:17px;line-height:1.6;margin:0 0 16px;padding-left:22px;display:grid;gap:8px}
+.prose a{color:var(--blue)}
+.prose code{background:#151517;border:1px solid var(--line);border-radius:7px;padding:2px 7px;font-size:15px;color:#e6e6ea;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+/* tabela ustawien */
+.set{max-width:900px;margin:48px auto 0;background:var(--card);border-radius:28px;overflow:hidden}
+.row{display:grid;grid-template-columns:1.15fr .65fr 1.5fr;gap:16px;padding:20px 26px;border-bottom:1px solid var(--line);align-items:baseline}
+.row:last-child{border-bottom:0}
+.row.head{background:#111113;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 26px}
+.row .k{font-weight:600;font-size:17px}
+.row .v{font-weight:700;font-size:19px;color:var(--bioch);font-variant-numeric:tabular-nums}
+.row .w{color:var(--muted);font-size:15px;line-height:1.5}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:4px}.row.head{display:none}.row .v{font-size:22px}}
+.path{color:var(--muted);font-size:15px;text-align:center;margin-top:18px;max-width:700px;margin-left:auto;margin-right:auto;line-height:1.55}
+.path b{color:var(--fg)}
+/* karty problemow */
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:50px;text-align:left}
+.c3{border:1px solid var(--line);border-radius:26px;padding:28px 26px}
+.c3 .n{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.c3 h3{margin-top:8px;line-height:1.22}
+.c3 p{color:var(--muted);font-size:16px;line-height:1.55;margin-top:10px}
+.c3 p b{color:var(--fg)}
+/* kalkulator */
+.calc{max-width:880px;margin:48px auto 0;background:var(--card);border-radius:30px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:30px;text-align:left}
+@media(max-width:760px){.calc{grid-template-columns:1fr;padding:24px}}
+.calc label{display:block;font-size:15px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.calc .f{margin-bottom:22px}
+.calc input[type=range]{width:100%;accent-color:var(--blue)}
+.calc output{float:right;color:var(--fg);font-weight:700}
+.out{display:grid;gap:14px;align-content:start}
+.out div{background:#000;border-radius:20px;padding:20px 22px}
+.out strong{display:block;font-size:36px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.out span{color:var(--muted);font-size:15px}
+.note{color:var(--muted);font-size:13px;line-height:1.55;grid-column:1/-1}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font-size:20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--muted);font-weight:400;font-size:26px;line-height:1;transition:transform .3s;flex:none}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--muted);font-size:17px;line-height:1.6;margin-top:12px}
+details p a{color:var(--blue)}
+.faq{max-width:820px;margin:42px auto 0;text-align:left}
+.more{max-width:840px;margin:50px auto 0;text-align:left;border:1px solid var(--line);border-radius:26px;padding:26px 30px}
+.more h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.more ul{list-style:none;display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.more a{color:#fff;font-weight:600;border-bottom:1px solid var(--line)}
+.final{padding:120px 0;text-align:center;overflow:hidden}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:13px;line-height:1.7}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#d2d2d7}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="./">CardForge <span>&middot; Anki</span></a>
+  <div class="links"><a href="#fsrs">FSRS</a><a href="#tabela">Ustawienia</a><a href="#kolejnosc">Kolejność</a><a href="#zaleglosci">Zaległości</a><a href="#sesja">Sesja</a><a href="#faq">FAQ</a></div>
+  <a class="pill" href="https://cardforge.gumroad.com/l/probka">Darmowa próbka</a>
+</div></nav>
+
+<header class="hero">
+  <div class="glow" style="width:600px;height:420px;background:#3cd296;left:50%;top:-120px;transform:translateX(-50%)"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow">Poradnik</div>
+    <h1>Najlepsze ustawienia<br><span class="grad">Anki i FSRS</span><br>dla studenta medycyny</h1>
+    <p class="lead">Nie ma jednych „najlepszych” ustawień dla wszystkich &ndash; ale jest kilka, które na medycynie
+    niemal zawsze działają lepiej niż domyślne. Poniżej konkretne liczby, powód każdej z nich i to, co robić,
+    gdy coś pójdzie nie tak.</p>
+    <div class="facts">
+      <div class="fact"><b>FSRS</b> włączony</div>
+      <div class="fact">docelowa pamięć <b>0,90</b></div>
+      <div class="fact"><b>20&ndash;40</b> nowych kart na przedmiot</div>
+      <div class="fact">powtórki <b>bez limitu</b></div>
+    </div>
+  </div>
+</header>
+
+<section id="fsrs">
+  <div class="wrap">
+    <div class="center"><h2 class="reveal">Co właściwie robi FSRS.</h2>
+    <p class="sub reveal">Dwie minuty teorii, bo bez niej reszta ustawień jest zgadywaniem.</p></div>
+    <div class="prose reveal">
+      <p>Stary algorytm Anki (SM-2) działał na stałych mnożnikach: kliknąłeś <i>Good</i>, więc następny odstęp
+      jest 2,5 raza dłuższy. Dla wszystkich kart i wszystkich ludzi tak samo. <b>FSRS</b> (Free Spaced Repetition
+      Scheduler) robi coś innego: na podstawie Twojej własnej historii odpowiedzi szacuje dla każdej karty,
+      kiedy prawdopodobieństwo, że ją jeszcze pamiętasz, spadnie do zadanego poziomu &ndash; i wtedy ją pokazuje.</p>
+      <p>Praktyczny skutek jest taki, że karty łatwe dostają dłuższe odstępy, a karty trudne krótsze,
+      <b>bez</b> Twojego udziału. Przy tej samej skuteczności zapamiętywania wychodzi zwykle mniej powtórek
+      dziennie niż na starym algorytmie. Od wersji 24.11 FSRS jest w Anki algorytmem domyślnym, ale jeśli
+      używasz starszej wersji albo talii zaimportowanej dawno temu, warto sprawdzić, czy jest włączony.</p>
+      <h3>Jak go włączyć i zoptymalizować</h3>
+      <ol>
+        <li>Kliknij koło zębate obok nazwy talii &rarr; <code>Opcje</code>.</li>
+        <li>Zjedź do sekcji <code>FSRS</code> i włącz przełącznik.</li>
+        <li>Kliknij <code>Optymalizuj</code>. Anki przeliczy parametry na podstawie Twoich odpowiedzi.</li>
+        <li>Powtórz optymalizację po kilku tygodniach nauki &ndash; im więcej masz historii, tym lepsze parametry.</li>
+      </ol>
+      <p>Przy mniej niż około 400&ndash;1000 ocenionych kartach optymalizacja niewiele zmieni, bo FSRS nie ma jeszcze
+      z czego się uczyć. Nie szkodzi &ndash; domyślne parametry są rozsądne. Nie klikaj <i>Optymalizuj</i> codziennie,
+      bo to nic nie daje.</p>
+      <h3>Jedna rzecz, której FSRS nie naprawi</h3>
+      <p>Żaden algorytm nie poradzi sobie ze złymi kartami. Jeśli karta ma w odpowiedzi dziewięć punktów do
+      wyliczenia z pamięci, będziesz na niej klikać <i>Again</i> w nieskończoność &ndash; i FSRS słusznie uzna, że to
+      karta trudna, więc będzie Ci ją pokazywał codziennie. Rozwiązaniem nie jest zmiana ustawień,
+      a podzielenie karty na trzy krótsze.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tabela" style="background:linear-gradient(#000,#0b0b0d 45%,#000)">
+  <div class="wrap">
+    <div class="center"><h2 class="reveal">Ustawienia, które warto wpisać.</h2>
+    <p class="sub reveal">Ustawiasz raz na talię i więcej o tym nie myślisz. Wszystko siedzi
+    w jednym miejscu: koło zębate przy talii &rarr; Opcje.</p></div>
+    <div class="set reveal">
+      <div class="row head"><div>Ustawienie</div><div>Wartość</div><div>Dlaczego</div></div>
+      <div class="row"><div class="k">Nowe karty dziennie</div><div class="v">20&ndash;40</div><div class="w">Na jeden przedmiot, nie na całe Anki. To najważniejsza liczba w całej aplikacji &ndash; patrz kalkulator niżej.</div></div>
+      <div class="row"><div class="k">Maks. powtórek dziennie</div><div class="v">9999</div><div class="w">Czyli bez limitu. Limit powtórek nie zmniejsza pracy, tylko przesuwa ją na kolejny dzień i narasta.</div></div>
+      <div class="row"><div class="k">Algorytm</div><div class="v">FSRS</div><div class="w">Włączony, po włączeniu kliknij „Optymalizuj”. Powtórz po kilku tygodniach.</div></div>
+      <div class="row"><div class="k">Docelowa pamięć</div><div class="v">0,90</div><div class="w">Szansa, że pamiętasz kartę w momencie powtórki. 0,95 to drastycznie więcej powtórek za mały zysk; 0,85 oszczędza czas, ale więcej zapominasz.</div></div>
+      <div class="row"><div class="k">Kroki nauki</div><div class="v">6m</div><div class="w">Jeden krok. Nowa karta wraca po kilku minutach, potem już następnego dnia. Przy FSRS długie łańcuchy kroków nie mają sensu.</div></div>
+      <div class="row"><div class="k">Kroki ponownej nauki</div><div class="v">10m</div><div class="w">Zapomniana karta wraca jeszcze w tej samej sesji, ale tylko raz.</div></div>
+      <div class="row"><div class="k">Maks. interwał</div><div class="v">180 dni</div><div class="w">Dla przedmiotu z egzaminem w tym roku. Gwarantuje, że żadna karta nie „zniknie” na dwa lata. Przed sesją patrz sekcja niżej.</div></div>
+      <div class="row"><div class="k">Próg pijawki</div><div class="v">8</div><div class="w">Po ośmiu pomyłkach karta dostaje tag „leech”. To sygnał, że trzeba temat raz zrozumieć, nie klikać dalej.</div></div>
+      <div class="row"><div class="k">Akcja przy pijawce</div><div class="v">tylko tag</div><div class="w">Nie „zawieś” &ndash; inaczej karty po cichu znikają z nauki i odkryjesz to dzień przed kolokwium.</div></div>
+      <div class="row"><div class="k">Kolejność</div><div class="v">powtórki &rarr; nowe</div><div class="w">Najpierw to, co już umiesz, potem nowe. Gdy masz gorszy dzień, kończysz po powtórkach i nic nie psujesz.</div></div>
+      <div class="row"><div class="k">Kolejność nowych kart</div><div class="v">wg pozycji</div><div class="w">Żeby karty szły w kolejności działu, a nie losowo. W materiale, który buduje się warstwami, kolejność ma znaczenie.</div></div>
+      <div class="row"><div class="k">Ukrywanie rodzeństwa</div><div class="v">włączone</div><div class="w">Jeśli z jednej notatki jest kilka kart, nie zobaczysz ich tego samego dnia. Inaczej odpowiedź na jedną podpowiada drugą.</div></div>
+    </div>
+    <p class="path">Wszystko znajdziesz w <b>Opcjach talii</b>. Pamiętaj, że opcje są <b>wspólne dla presetu</b>,
+    a nie dla jednej talii &ndash; jeśli chcesz różne limity dla różnych przedmiotów, każdy przedmiot musi mieć
+    <b>własny preset</b> (w okienku opcji: menu przy nazwie presetu &rarr; <i>Dodaj preset</i>).</p>
+  </div>
+</section>
+
+<section id="kolejnosc">
+  <div class="wrap">
+    <div class="center"><h2 class="reveal">Kolejność nauki<br>jest ważniejsza niż ustawienia.</h2>
+    <p class="sub reveal">Można mieć idealne opcje i i tak utonąć, jeśli włączy się wszystko naraz.</p></div>
+    <div class="prose reveal">
+      <h3>1. Zawieś wszystko, odwieś jeden dział</h3>
+      <p>Po zaimportowaniu dużej talii pierwszą rzeczą, którą warto zrobić, jest <b>zawieszenie wszystkiego</b>
+      (przeglądarka kart &rarr; zaznacz wszystko &rarr; <i>Zawieś</i>) i odwieszenie tylko działu z najbliższego
+      zaliczenia. Pięć tysięcy kart w kolejce to gwarantowane poddanie się w drugim tygodniu.
+      Czterysta kart z jednego działu to realne 30&ndash;40 minut dziennie.</p>
+      <h3>2. Jeden dział naraz, w kolejności swojego programu</h3>
+      <p>Działy odwieszaj pojedynczo, w takiej kolejności, w jakiej masz je na zajęciach. Jeśli talia jest
+      ponumerowana inaczej niż Twój sylabus, to nie problem &ndash; odwieszasz je w swojej kolejności i tyle.
+      W Anki możesz też zmienić pozycję nowych kart (przeglądarka &rarr; <i>Zmień pozycję</i>), żeby wymusić
+      konkretną kolejność.</p>
+      <h3>3. Powtórki zawsze przed nowymi kartami</h3>
+      <p>Jeśli masz gorszy dzień, rób tylko powtórki i zupełnie odpuść nowe karty. Opuszczona powtórka wraca
+      jutro podwojona, a opuszczone nowe karty nie kosztują nic &ndash; po prostu przesuwają plan o dzień.
+      Dlatego w ustawieniach kolejność jest „powtórki, potem nowe”.</p>
+      <h3>4. Pamiętaj, co kosztuje nowa karta</h3>
+      <p>Każda nowa karta dziennie generuje z czasem <b>około 10 powtórek dziennie</b>. To najważniejsza liczba
+      w całym planowaniu: 30 nowych kart dziennie to po kilku tygodniach około 300 powtórek dziennie na ten jeden
+      przedmiot. Przy trzech przedmiotach naraz robi się z tego kilka godzin. Lepiej 25 kart codziennie
+      niż 150 w niedzielę.</p>
+      <h3>5. Dwa przyciski wystarczą</h3>
+      <p>Pamiętasz &rarr; <i>Good</i>. Nie pamiętasz &rarr; <i>Again</i>. <i>Hard</i> i <i>Easy</i> są potrzebne
+      rzadko, a używane „na wyczucie” psują dane, na których FSRS się uczy. Nie myśl nad kartą dłużej niż
+      kilka sekund &ndash; jeśli nie wiesz od razu, odsłoń odpowiedź i kliknij <i>Again</i>.
+      Minuta wpatrywania się w kartę niczego nie zmienia, a zjada czas.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap center">
+    <h2 class="reveal">Ile nowych kart dziennie?</h2>
+    <p class="sub reveal">Podaj, ile kart masz do przerobienia i ile zostało dni.
+    Kalkulator zostawia zapas na same powtórki przed zaliczeniem.</p>
+    <div class="calc reveal">
+      <div>
+        <div class="f"><label>Karty do przerobienia <output id="o1">1200</output></label>
+          <input type="range" id="r1" min="100" max="6000" step="50" value="1200"></div>
+        <div class="f"><label>Dni do zaliczenia <output id="o2">45</output></label>
+          <input type="range" id="r2" min="5" max="180" step="1" value="45"></div>
+        <div class="f"><label>Dni na same powtórki na końcu <output id="o3">7</output></label>
+          <input type="range" id="r3" min="0" max="21" step="1" value="7"></div>
+      </div>
+      <div class="out">
+        <div><strong id="w1">32</strong><span>nowych kart dziennie</span></div>
+        <div><strong id="w2">~320</strong><span>powtórek dziennie po kilku tygodniach</span></div>
+        <div><strong id="w3">~1 h 36 min</strong><span>dziennie na ten przedmiot</span></div>
+      </div>
+      <p class="note">Szacunek przy założeniach: około 10 powtórek dziennie na każdą nową kartę dziennie,
+      około 15 sekund na powtórkę i 30 sekund na nową kartę. U każdego wychodzi trochę inaczej &ndash;
+      po dwóch tygodniach sprawdź własne liczby w Anki (<i>Statystyki</i>) i skoryguj limit.</p>
+    </div>
+  </div>
+</section>
+
+<section id="zaleglosci" style="background:linear-gradient(#000,#0b0b0d 50%,#000)">
+  <div class="wrap">
+    <div class="center"><h2 class="reveal">Zaległości:<br>co robić, a czego nie.</h2>
+    <p class="sub reveal">Każdy je kiedyś ma. Prawie wszystkie „rozwiązania”, które przychodzą do głowy pierwsze,
+    są gorsze niż samo przeklikanie zaległości.</p></div>
+    <div class="cards3">
+      <div class="c3 reveal"><div class="n">Krok 1</div><h3>Zeruj nowe karty</h3>
+        <p>Ustaw <b>0 nowych kart dziennie</b>, dopóki nie wyjdziesz na zero zaległości. Dodawanie nowych kart
+        na górkę zaległości to jedyny sposób, żeby zrobić z tego lawinę.</p></div>
+      <div class="c3 reveal"><div class="n">Krok 2</div><h3>Rozłóż na 2&ndash;4 dni</h3>
+        <p>Policz zaległość i podziel ją na kilka dni. Dwieście powtórek dziennie przez trzy dni jest do zrobienia;
+        sześćset w jeden wieczór kończy się rezygnacją.</p></div>
+      <div class="c3 reveal"><div class="n">Krok 3</div><h3>Użyj „Set due date”</h3>
+        <p>Przy naprawdę dużej zaległości zaznacz jej część w przeglądarce i użyj <b>Ustaw datę</b>
+        (np. <code>3-10</code>), żeby rozłożyć te karty losowo na najbliższe dni. To <b>nie</b> kasuje postępu.</p></div>
+      <div class="c3 reveal"><div class="n">Nie rób tego</div><h3>Nie resetuj talii</h3>
+        <p><b>Zapomnij kartę</b> i <i>Zeruj postęp</i> wyglądają jak sprzątanie, a w rzeczywistości kasują historię,
+        na której FSRS się uczy. Tracisz wszystko, co Anki o Tobie wie &ndash; i zaczynasz od nowa.</p></div>
+      <div class="c3 reveal"><div class="n">Nie rób tego</div><h3>Nie ustawiaj limitu powtórek</h3>
+        <p>Limit powtórek niczego nie zmniejsza. Chowa część pracy przed Tobą i oddaje ją następnego dnia
+        z odsetkami. Lepiej widzieć prawdziwą liczbę.</p></div>
+      <div class="c3 reveal"><div class="n">Nie rób tego</div><h3>Nie kasuj kart „na zapas”</h3>
+        <p>Kartę, którą znasz na pewno, <b>zawieś</b> albo kliknij <i>Easy</i>. Usuwanie jest nieodwracalne,
+        a za trzy miesiące przed egzaminem ta karta mogłaby się przydać.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sesja">
+  <div class="wrap">
+    <div class="center"><h2 class="reveal">Jak nie utonąć przed sesją.</h2>
+    <p class="sub reveal">Ostatnie trzy tygodnie rządzą się innymi prawami niż cały semestr.</p></div>
+    <div class="prose reveal">
+      <h3>Policz maksymalny interwał od daty egzaminu</h3>
+      <p>Największe rozczarowanie przy Anki to karta, która dostała interwał 11 miesięcy w listopadzie
+      i wróci dopiero po egzaminie. Dlatego <b>maksymalny interwał ustawia się od daty egzaminu</b>:
+      jeśli zostało 120 dni, ustaw 60 dni &ndash; każda karta wróci jeszcze dwa razy. Jeśli zostały 30 dni,
+      ustaw 15. Zrób to kilka tygodni przed sesją, nie dzień wcześniej.</p>
+      <h3>Przestań dodawać nowe karty na czas</h3>
+      <p>Nowa karta dodana trzy dni przed egzaminem jest prawie bezużyteczna &ndash; nie przejdzie
+      nawet jednego cyklu powtórek. Przyjmij granicę: <b>ostatni tydzień to zero nowych kart</b>,
+      same powtórki. Kalkulator wyżej zakłada dokładnie taki zapas.</p>
+      <h3>Powtórki z wyprzedzeniem, ale mądrze</h3>
+      <p>Jeśli na dzień przed egzaminem chcesz przejechać cały materiał, nie rób tego przez
+      <i>Ucz się do przodu</i> na całej talii &ndash; to psuje harmonogram wszystkich kart.
+      Zrób <b>talię filtrowaną</b> (Narzędzia &rarr; <i>Utwórz talię filtrowaną</i>) z zapytaniem w stylu
+      <code>deck:"Twoja talia" is:review</code>, z opcją <i>Ponownie zaplanuj karty</i> <b>wyłączoną</b>.
+      Przeklikasz wszystko, a harmonogram zostanie nietknięty.</p>
+      <h3>Pijawki czytaj, nie klikaj</h3>
+      <p>Przed sesją wyszukaj w przeglądarce <code>tag:leech</code>. To lista Twoich realnych dziur w wiedzy &ndash;
+      zwykle kilkanaście do kilkudziesięciu kart. Przeczytaj te tematy raz porządnie w podręczniku albo poproś kogoś
+      o wyjaśnienie. Jedna godzina spędzona tutaj daje więcej punktów niż trzy godziny klikania reszty talii.</p>
+      <h3>Nie zmieniaj docelowej pamięci w ostatnim tygodniu</h3>
+      <p>Podniesienie docelowej pamięci z 0,90 na 0,95 brzmi jak dobry pomysł przed egzaminem, a w praktyce
+      z dnia na dzień zwiększa liczbę powtórek nawet dwukrotnie &ndash; dokładnie wtedy, gdy masz najmniej czasu.
+      Jeśli już chcesz to zmieniać, rób to miesiące wcześniej i o 0,02 naraz.</p>
+      <h3>Telefon to połowa dnia</h3>
+      <p>Anki jest darmowe na komputer i na Androida; na iPhonie jest płatne AnkiMobile. Postęp synchronizuje się
+      przez darmowe konto AnkiWeb. Dziesięć minut w tramwaju, dziesięć w kolejce i piętnaście między zajęciami
+      to często cała dzienna porcja powtórek &ndash; bez poświęcania ani jednego wieczoru.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:linear-gradient(#000,#0b0b0d 50%,#000)">
+  <div class="wrap">
+    <h2 class="reveal center">Częste pytania.</h2>
+    <div class="faq">
+      <details><summary><span>Czy FSRS jest lepszy od starego algorytmu?</span></summary>
+        <p>W praktyce tak: dopasowuje odstępy do Twojej własnej historii odpowiedzi, a nie do stałych mnożników.
+        Przy tej samej skuteczności zapamiętywania zwykle wychodzi mniej powtórek dziennie. Od Anki 24.11
+        jest algorytmem domyślnym, więc w nowych wersjach nie musisz nic robić &ndash; warto tylko kliknąć
+        „Optymalizuj” po kilku tygodniach nauki.</p></details>
+      <details><summary><span>Jaka docelowa pamięć jest najlepsza?</span></summary>
+        <p>0,90 to rozsądny domyślny wybór. Podnoszenie do 0,95 bardzo mocno zwiększa liczbę powtórek za
+        niewielki zysk, a zjeżdżanie do 0,85 oszczędza czas, ale częściej będziesz klikać <i>Again</i>.
+        Zmieniaj najwyżej o 0,02 naraz i nie w tygodniu przed kolokwium. Anki ma też funkcję
+        „Oblicz optymalną pamięć” &ndash; traktuj jej wynik jako sugestię, nie wyrok.</p></details>
+      <details><summary><span>Ile nowych kart dziennie na jeden przedmiot?</span></summary>
+        <p>Na medycynie sprawdza się 20&ndash;40 na przedmiot. Każda nowa karta dziennie to z czasem około
+        10 powtórek dziennie, więc 30 nowych kart daje po kilku tygodniach około 300 powtórek dziennie.
+        Przelicz swój przypadek w kalkulatorze wyżej &ndash; i pamiętaj, że przy dwóch przedmiotach naraz
+        liczby się dodają.</p></details>
+      <details><summary><span>Mam 1500 zaległych powtórek. Co teraz?</span></summary>
+        <p>Ustaw 0 nowych kart, dopóki nie wyjdziesz na zero. Nie resetuj talii i nie kasuj postępu &ndash;
+        stracisz historię, na której FSRS się uczy. Zaległość rozłóż na 2&ndash;4 dni, a przy naprawdę dużej
+        użyj <i>Ustaw datę</i> na części kart. Zaległości znikają szybciej, niż się wydaje: karty zaległe
+        to w większości karty, które nadal pamiętasz.</p></details>
+      <details><summary><span>Czy mogę mieć różne limity dla różnych przedmiotów?</span></summary>
+        <p>Tak, ale tylko przez osobne presety. Opcje w Anki należą do presetu, nie do talii &ndash; jeśli dwa
+        przedmioty mają ten sam preset, zmiana limitu w jednym zmieni go w drugim. W okienku opcji kliknij menu
+        przy nazwie presetu i wybierz <i>Dodaj preset</i>, a potem przypisz go do danej talii.</p></details>
+      <details><summary><span>Czy warto używać Hard i Easy?</span></summary>
+        <p>Rzadko. <i>Hard</i> ma sens, gdy odpowiedź przyszła, ale z dużym trudem; <i>Easy</i> &ndash; gdy karta
+        jest trywialna i chcesz ją wypchnąć dalej. Problem w tym, że używane „na wyczucie” wprowadzają szum
+        do danych. Jeśli masz wątpliwości, zostań przy dwóch przyciskach.</p></details>
+      <details><summary><span>Co z kartami, których po prostu nie muszę znać?</span></summary>
+        <p>Zawieś je (klawisz <code>!</code> w trakcie nauki albo <i>Zawieś</i> w przeglądarce). Zawieszenie jest
+        odwracalne i nie kasuje historii &ndash; w przeciwieństwie do usuwania. Jeśli przedmiot u Ciebie nie obejmuje
+        jakiegoś działu, zawieś cały dział jednym zaznaczeniem.</p></details>
+    </div>
+    <div class="more reveal"><h3>Dalej</h3><ul>
+      <li><a href="jak-uzywac-anki.html">Jak używać Anki &ndash; start od zera</a></li>
+      <li><a href="anki-czy-quizlet.html">Anki czy Quizlet na medycynę?</a></li>
+      <li><a href="./">Wszystkie talie CardForge</a></li>
+      <li><a href="https://cardforge.gumroad.com/l/probka">Darmowa próbka fiszek</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="glow" style="width:640px;height:360px;background:#2997ff;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.3"></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="reveal">Ustawienia to połowa roboty.</h2>
+    <p class="sub reveal">Druga połowa to karty, które da się przeklikać. Jeśli nie chcesz pisać kilku tysięcy
+    fiszek od zera, CardForge ma gotowe talie na przedmioty przedkliniczne i na LEK &ndash;
+    z próbką za 0 zł, żeby sprawdzić styl kart przed zakupem.</p>
+    <div class="reveal" style="margin-top:32px">
+      <a class="btn primary" href="https://cardforge.gumroad.com/l/probka">Pobierz próbkę za 0 zł</a>
+      <a class="btn ghost" href="./" style="margin-left:10px">Zobacz talie</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div>CardForge &middot; fiszki Anki na medycynę &middot; <a href="./">strona główna</a> &middot; <a href="jak-uzywac-anki.html">Jak używać Anki</a></div>
+  <div><a href="https://cardforge.gumroad.com/l/probka">Darmowa próbka</a></div>
+</div></footer>
+
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+
+// kalkulator nowych kart
+(function(){
+  var r1=document.getElementById('r1'),r2=document.getElementById('r2'),r3=document.getElementById('r3');
+  var o1=document.getElementById('o1'),o2=document.getElementById('o2'),o3=document.getElementById('o3');
+  var w1=document.getElementById('w1'),w2=document.getElementById('w2'),w3=document.getElementById('w3');
+  function czas(min){var h=Math.floor(min/60),m=Math.round(min%60);return h?('~'+h+' h '+m+' min'):('~'+m+' min')}
+  function licz(){
+    var karty=+r1.value, dni=+r2.value, zapas=+r3.value;
+    o1.textContent=karty; o2.textContent=dni; o3.textContent=zapas;
+    var dniNauki=Math.max(1,dni-zapas);
+    var nowe=Math.ceil(karty/dniNauki);
+    var powt=nowe*10;
+    var minuty=(powt*15+nowe*30)/60;
+    w1.textContent=nowe;
+    w2.textContent='~'+powt;
+    w3.textContent=czas(minuty);
+  }
+  [r1,r2,r3].forEach(function(r){r.addEventListener('input',licz)});
+  licz();
+})();
+</script>
+</body>
+</html>
