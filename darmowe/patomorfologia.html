@@ -155,7 +155,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="glow" style="width:700px;height:400px;background:var(--pato);left:50%;top:50%;transform:translate(-50%,-50%);opacity:.22"></div>
   <div class="wrap" style="position:relative">
     <h2 class="reveal">Podoba Ci się?<br>To tylko 39 kart.</h2>
-    <p class="sub reveal" style="margin-left:auto;margin-right:auto">Pełna talia: ok. 8800 fiszek w 28 działach, wszystkie w kolorach, 800+ wyjaśnień 🧠. Robiona przez studenta WUM.</p>
+    <p class="sub reveal" style="margin-left:auto;margin-right:auto">Pełna talia: 8926 fiszek w 25 działach, wszystkie w kolorach, wyjaśnienie 🧠 pod każdą. Robiona przez studenta WUM.</p>
     <div class="btns2 reveal"><a class="btn primary" href="https://cardforge.gumroad.com/l/ipfytw">Zobacz pełną talię · 117 zł</a><a class="btn ghost" href="https://cardforge.gumroad.com/l/probka">Najpierw próbka</a></div>
     <p class="sub reveal" style="margin:26px auto 0;font-size:15px">Jedna darmowa paczka zawiera wszystkie próbki: patomorfologię, mikrobiologię (ze schematami), immunologię, fizjologię i biochemię. <a href="../jak-uzywac-anki.html" style="color:var(--blue)">Jak zaimportować talię do Anki?</a></p>
   </div>
@@ -163,7 +163,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <footer><div class="wrap">
   <div>CardForge · fiszki Anki na medycynę · Płatności i pliki obsługuje Gumroad</div>
   <div>Kontakt: cardforge.wum@gmail.com · <a href="https://www.tiktok.com/@cardforge_anki">TikTok</a></div>
-</div></footer>
+<div style="flex-basis:100%;font-size:12px;opacity:.75">CardForge to niezależny projekt studencki. Nie jest powiązany z WUM ani inną uczelnią, ani przez nie autoryzowany.</div></div></footer>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
